@@ -4,11 +4,19 @@ title: "Case study: ACCESS Explorer"
 
 import { OpenApp } from "../../components/OpenApp.tsx";
 
-# Case study: ACCESS Explorer
+import { appLinks } from "../../components/app-links.ts";
+
+# ACCESS Explorer
+
+Which events connect different sequences of everyday actions? Explore 725 abstract events, follow their causes and effects, and read the descriptions that annotators grouped together.
 
 <OpenApp app="explorer">Open the app</OpenApp>
 
-ACCESS Explorer shows the causal graph from the ACCESS benchmark, which covers abstract events in everyday life. Generalised event descriptions from the GLUCOSE dataset were clustered into abstract events, and annotators judged the causal links between them. The question is how events connect at scale.
+<a href={appLinks.explorer + "/?selected=622"}>Inspect “a person go to a place” →</a>
+
+## Follow an event through the benchmark
+
+Start with *a person go to a place*. Read its source descriptions, then follow one cause and one effect. Open **Explore central events** to jump to other events that lie on many shortest directed paths. Turn on **Show only cyclic events** to narrow the list to events involved in feedback.
 
 ![ACCESS Explorer showing the causes and effects of a selected node](/images/explorer-selection.png)
 
@@ -64,5 +72,3 @@ npm run dev
 ```
 
 Open `http://localhost:3101`.
-
-Set `NEXT_PUBLIC_PERSPECTIVA_URL` and `NEXT_PUBLIC_EXPLORER_URL` when building the docs to point the **Open the app** buttons at deployed apps. The case buttons default to the public app domains; override them to test local servers.
