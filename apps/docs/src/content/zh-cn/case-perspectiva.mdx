@@ -4,11 +4,19 @@ title: "案例：Perspectiva"
 
 import { OpenApp } from "../../components/OpenApp.tsx";
 
-# 案例：Perspectiva
+import { appLinks } from "../../components/app-links.ts";
+
+# Perspectiva
+
+工作坊统一术语之后，参与者画出的因果图发生了什么变化？并排比较初稿与终稿，再追溯合并后的术语来自哪些原始表述。
 
 <OpenApp app="perspectiva">打开应用</OpenApp>
 
-Perspectiva 用于比较参与式工作坊中不同版本的因果回路图。每位参与者先画出第一版图，研究人员再整理出术语统一的最终版。研究问题是两者之间发生了什么变化。
+<a href={appLinks.perspectiva + "/?dataset=advocate_7"}>打开 Advocate 7 的两版图 →</a>
+
+## 追溯一次术语合并
+
+打开 Advocate 7 的 **Trace workshop terminology**。在列表中找到 *Exemptions in different acts*；它与 *Legal permission to use data (Identify and Disrupt Act)* 归入同一个最终术语。对照两版图，观察哪些连线进入或离开合并后的节点。
 
 ![Perspectiva 比较图的第一版和最终版](/images/perspectiva-compare.png)
 
@@ -68,6 +76,4 @@ npm ci
 npm run dev
 ```
 
-打开 `http://localhost:3100`。添加 `?dataset=expert_9` 选择数据集，添加 `?debug=1` 显示数据集选择器。
-
-构建文档时设置 `NEXT_PUBLIC_PERSPECTIVA_URL` 和 `NEXT_PUBLIC_EXPLORER_URL`，**打开应用**按钮就会指向已部署的应用。案例按钮默认打开公开域名；测试本地服务时可覆盖这些地址。
+打开 `http://localhost:3100`。使用数据集菜单切换参与者。

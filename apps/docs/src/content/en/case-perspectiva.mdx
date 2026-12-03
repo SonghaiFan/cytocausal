@@ -4,11 +4,19 @@ title: "Case study: Perspectiva"
 
 import { OpenApp } from "../../components/OpenApp.tsx";
 
-# Case study: Perspectiva
+import { appLinks } from "../../components/app-links.ts";
+
+# Perspectiva
+
+How did a participant’s diagram change when the workshop standardised its terminology? Compare the original and final diagrams, then trace the wording behind a merged term.
 
 <OpenApp app="perspectiva">Open the app</OpenApp>
 
-Perspectiva compares versions of causal loop diagrams from participatory workshops. Each participant drew a first diagram, and the researchers produced a final version with standardised terms. The research question is what changed.
+<a href={appLinks.perspectiva + "/?dataset=advocate_7"}>Open Advocate 7’s diagrams →</a>
+
+## Read a term merge
+
+Open **Trace workshop terminology** for Advocate 7. Find *Exemptions in different acts* in the list. It appears alongside *Legal permission to use data (Identify and Disrupt Act)* under one final term. Compare the diagrams to see which links enter and leave the merged node.
 
 ![Perspectiva comparing the first and final versions of a diagram](/images/perspectiva-compare.png)
 
@@ -68,6 +76,4 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3100`. Add `?dataset=expert_9` to choose a dataset, and `?debug=1` to show the dataset selector.
-
-Set `NEXT_PUBLIC_PERSPECTIVA_URL` and `NEXT_PUBLIC_EXPLORER_URL` when building the docs to point the **Open the app** buttons at deployed apps. The case buttons default to the public app domains; override them to test local servers.
+Open `http://localhost:3100`. Use the dataset menu to switch participants.
