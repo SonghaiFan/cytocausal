@@ -212,3 +212,10 @@ test("brand and examples remain usable on a phone", async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), path).toBe(false);
   }
 });
+
+test("the entry opens the home page before external scripts load", async ({ page }) => {
+  await page.route("**/*.js", (route) => route.abort());
+  await page.goto(`${base}/?source=workshop#home-cases`);
+  await expect(page).toHaveURL(`${base}/en/?source=workshop#home-cases`, { timeout: 3000 });
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
