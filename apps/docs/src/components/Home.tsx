@@ -60,7 +60,7 @@ export function Home({ lang }: { lang: "en" | "zh-cn" }) {
           <Link href={link("case-explorer")}><img src={assetPath("/images/explorer-selection.png")}  alt={zh ? "ACCESS Explorer 中选中节点的原因与结果" : "Causes and effects of a selected node in ACCESS Explorer"} loading="lazy" /><h3>ACCESS Explorer →</h3><p>{zh ? "因果网络探索：搜索事件，阅读原始描述，沿原因、结果与反馈回路导航。" : "Causal network exploration: find events, read source descriptions and navigate causes, effects and feedback."}</p></Link>
         </div>
       </section>
-      <footer className="cc-home-end"><p>{zh ? "目前通过源码工作区与 starter 使用；包尚未发布为可安装的 npm 版本。代码与文档采用 MIT 许可，案例数据另有使用条款。" : "Currently used through the source workspace and starter; installable npm packages are not yet published. Code and docs are MIT licensed; case-study data has separate terms."}</p><Link href={link("brand")}>{zh ? "视觉识别" : "Visual identity"} →</Link><Link href="https://github.com/SonghaiFan/cytocausal">GitHub →</Link></footer>
+      <footer className="cc-home-end"><p>{zh ? "运行 npm install @cytocausal/react@next 安装 npm 预发布版。代码与文档采用 MIT 许可，案例数据另有使用条款。" : "Install the npm alpha with npm install @cytocausal/react@next. Code and docs are MIT licensed; case-study data has separate terms."}</p><Link href={link("brand")}>{zh ? "视觉识别" : "Visual identity"} →</Link><Link href="https://github.com/SonghaiFan/cytocausal">GitHub →</Link></footer>
     </div>
   );
 }

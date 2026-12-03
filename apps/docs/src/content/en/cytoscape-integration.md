@@ -18,7 +18,7 @@ Rain ──(+)──▶ Soil water ──(−)──▶ Plant water stress
 
 Here, more rain increases soil water, and more soil water reduces plant water stress, with other conditions held fixed. These are supplied assumptions for the example, not causal findings established by rendering the graph. Positive and negative describe direction of influence, not good and bad outcomes. The node IDs, edges and polarities are identical in both implementations; the workspace adds its own styling and controls.
 
-Run these examples inside the existing workspace described in Getting started; the cytocausal packages are not yet published to npm. In Next.js, load either graph component through the browser-only loader described in [React lifecycle](/en/react-lifecycle/).
+Run these examples in the starter or install the packages using [Getting started](/en/getting-started/). In Next.js, load either graph component through the browser-only loader described in [React lifecycle](/en/react-lifecycle/).
 
 ## Native Cytoscape.js
 

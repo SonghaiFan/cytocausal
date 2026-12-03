@@ -8,6 +8,12 @@ title: "快速开始"
 
 本指南使用源码工作区，需要 Node.js 22.18 或更高版本。
 
+## 在已有 React 19 应用中安装
+
+```sh
+npm install @cytocausal/react@next cytoscape@3.31.0
+```
+
 ## 运行 starter
 
 ```sh

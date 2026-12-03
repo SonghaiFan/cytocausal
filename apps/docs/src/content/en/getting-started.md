@@ -8,6 +8,12 @@ Build a causal graph interface from a dataset, then add the panels and interacti
 
 This guide uses the source workspace. You need Node.js 22.18 or later.
 
+## Install in an existing React 19 app
+
+```sh
+npm install @cytocausal/react@next cytoscape@3.31.0
+```
+
 ## Run the starter
 
 ```sh

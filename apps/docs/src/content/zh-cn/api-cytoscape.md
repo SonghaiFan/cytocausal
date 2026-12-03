@@ -4,7 +4,7 @@ title: "Cytoscape API"
 
 # Cytoscape API
 
-本参考覆盖当前源码工作区的主要接入 API，package 尚未发布到 npm。其他导出与完整类型以链接的 TypeScript 源码为准。
+本参考覆盖当前源码工作区的主要接入 API。其他导出与完整类型以链接的 TypeScript 源码为准。
 
 `import { … } from "@cytocausal/cytoscape"`
 

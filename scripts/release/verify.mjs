@@ -6,7 +6,9 @@ import path from "node:path";
 import assert from "node:assert/strict";
 
 const root = fileURLToPath(new URL("../../", import.meta.url));
-await rm(path.join(root, ".release/verification.json"), { force: true });
+const registry = process.argv.includes("--registry");
+const report = path.join(root, registry ? ".release/registry-verification.json" : ".release/verification.json");
+await rm(report, { force: true });
 const work = await mkdtemp(path.join(tmpdir(), "cytocausal-consumers-"));
 const artifacts = path.join(root, ".release/tarballs");
 const manifest = JSON.parse(await readFile(path.join(artifacts, "manifest.json"), "utf8"));
@@ -36,7 +38,7 @@ try {
   for (const kind of ["vite", "next"]) {
     const cwd = path.join(work, kind);
     await mkdir(cwd, { recursive: true });
-    const dependencies = Object.fromEntries(manifest.map(p => [p.name, "file:" + path.join(artifacts, p.filename)]));
+    const dependencies = Object.fromEntries(manifest.map(p => [p.name, registry ? p.version : "file:" + path.join(artifacts, p.filename)]));
     Object.assign(dependencies, { react: "19.3.1", "react-dom": "19.3.1", cytoscape: "3.31.0" });
     dependencies[kind] = kind === "vite" ? "8.3.8" : "16.4.5";
     await json(path.join(cwd, "package.json"), {
@@ -57,8 +59,17 @@ try {
       await writeFile(path.join(cwd, "app/layout.tsx"), 'import type { ReactNode } from "react"; export default function Layout({children}:{children:ReactNode}) {return <html><head><link rel="icon" href="data:," /></head><body style={{margin:0}}>{children}</body></html>}');
       await writeFile(path.join(cwd, "app/page.tsx"), '"use client"; import dynamic from "next/dynamic"; const App = dynamic(() => import("../App"), {ssr:false}); export default App;');
     }
-    console.log("\nInstalling packed packages into " + cwd);
+    console.log("\nInstalling " + (registry ? "registry" : "packed") + " packages into " + cwd);
     await run("npm", ["install", "--no-audit", "--no-fund"], cwd);
+    if (registry) {
+      const lock = JSON.parse(await readFile(path.join(cwd, "package-lock.json"), "utf8"));
+      for (const p of manifest) {
+        const installed = lock.packages["node_modules/" + p.name];
+        assert.equal(installed.version, p.version);
+        assert.equal(new URL(installed.resolved).origin, "https://registry.npmjs.org");
+        assert.equal(installed.integrity, p.integrity);
+      }
+    }
     for (const p of manifest) assert((await realpath(path.join(cwd, "node_modules", p.name))).startsWith((await realpath(cwd)) + path.sep), "Consumer must not link to source workspace");
     execFileSync(process.execPath, ["--input-type=module", "-e", 'import {createEmptyDataset} from "@cytocausal/core"; if(createEmptyDataset().snapshots.length!==1) throw Error("Core runtime failed")'], { cwd });
     await run(process.execPath, [path.join(cwd, "node_modules/typescript/bin/tsc"), "--noEmit"], cwd);
@@ -82,7 +93,7 @@ try {
   await run(process.execPath, [path.join(root, "node_modules/@playwright/test/cli.js"), "test", "--config", path.join(fixtures, "playwright.config.ts")], root, {
     env: { ...process.env, CYTOCAUSAL_CONSUMERS: JSON.stringify(urls) },
   });
-  await json(path.join(root, ".release/verification.json"), { passed: true, consumers: Object.keys(urls), workspace: work, packages: manifest, verifiedAt: new Date().toISOString() });
+  await json(report, { passed: true, consumers: Object.keys(urls), workspace: work, packages: manifest, verifiedAt: new Date().toISOString() });
   console.log("Independent consumers passed: " + work);
 } finally {
   for (const child of children) if (child.pid) { try { process.kill(-child.pid, "SIGTERM"); } catch {} }

@@ -19,9 +19,9 @@
 
 ![Perspectiva uses cytocausal to compare versions of a causal graph](apps/docs/public/images/perspectiva-compare.png)
 
-cytocausal provides causal graph data models, Cytoscape.js rendering/transitions, and composable React workspace and editor components (`CausalWorkspace`, `CausalEditor`). For product overview, live showcase, and API guides, see the [bilingual documentation](https://cytocausal.songhai.site/en/). Standalone package tarballs are distributed via [GitHub Releases](https://github.com/SonghaiFan/cytocausal/releases) (not yet on npm).
+cytocausal provides causal graph data models, Cytoscape.js rendering/transitions, and composable React workspace and editor components (`CausalWorkspace`, `CausalEditor`). For product overview, live showcase, and API guides, see the [bilingual documentation](https://cytocausal.songhai.site/en/). Install the npm alpha with `npm install @cytocausal/react@next`.
 
-cytocausal 提供因果图数据模型、Cytoscape.js 渲染与过渡层，以及可组合的 React 工作区与编辑器组件（`CausalWorkspace`、`CausalEditor`）。功能介绍、交互示例与 API 文档请访问[中英双语文档站](https://cytocausal.songhai.site/zh-cn/)。独立编译包目前通过 [GitHub Releases](https://github.com/SonghaiFan/cytocausal/releases) 以 tarball 形式分发（尚未发布至 npm）。
+cytocausal 提供因果图数据模型、Cytoscape.js 渲染与过渡层，以及可组合的 React 工作区与编辑器组件（`CausalWorkspace`、`CausalEditor`）。功能介绍、交互示例与 API 文档请访问[中英双语文档站](https://cytocausal.songhai.site/zh-cn/)。运行 `npm install @cytocausal/react@next` 安装 npm 预发布版。
 
 ## Quick Start / 本地运行
 
